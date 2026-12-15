@@ -1,26 +1,27 @@
-#include<bits/stdc++.h>
+#include <bits/stdc++.h>
 using namespace std;
  
 void solve() {
     int n, k;
     cin >> n >> k;
  
-    vector<int> v;
-    v.resize(n);
+    vector<int> arr(n);
  
-    for (int i = 0; i < n; i++) cin >> v[i];
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
  
-    if (is_sorted(v.begin(), v.end()) || k >= 2) {
-        cout << "Yes" << endl;
+    if (is_sorted(arr.begin(), arr.end()) || k >= 2) {
+        cout << "YES" << endl;
     } else {
-        cout << "No" << endl;
+        cout << "NO" << endl;
     }
 }
  
 int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-    cout.tie(nullptr);
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    cout.tie(NULL);
  
     int t = 1;
     cin >> t;
