@@ -1,7 +1,8 @@
 #include <bits/stdc++.h>
 using namespace std;
  
-void solve() {
+void solve()
+{
     int n;
     cin >> n;
  
@@ -11,39 +12,50 @@ void solve() {
     int result = 0;
     int cnt = 0;
  
-    for (const auto& ch : s) {
-        if (ch == '.') cnt++;
-        else {
-            if (cnt >= 3) {
-            cout << 2 << endl;
-            return;
-        } else {
-                result += cnt;
-                cnt = 0;
+    for (int i = 0; i < n; i++)
+    {
+        char ch = s[i];
+        if (ch == '.')
+            cnt++;
+        else
+        {
+            if (cnt > 2)
+            {
+                cout << 2 << endl;
+                return;
             }
+            else
+            {
+                result += cnt;
+            }
+            cnt = 0;
         }
     }
  
-    if (cnt >= 3) {
+    if (cnt > 2)
+    {
         cout << 2 << endl;
         return;
-    } else {
+    }
+    else
+    {
         result += cnt;
-        cnt = 0;
     }
  
     cout << result << endl;
 }
  
-int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-    cout.tie(nullptr);
+int main()
+{
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    cout.tie(NULL);
  
     int t = 1;
     cin >> t;
  
-    while (t--) {
+    while (t--)
+    {
         solve();
     }
  
