@@ -1,4 +1,4 @@
-#include<bits/stdc++.h>
+#include <bits/stdc++.h>
 using namespace std;
  
 void solve() {
@@ -13,24 +13,21 @@ void solve() {
         }
         cout << endl;
     } else {
-        if (k == 1) {
-            cout << "No" << endl;
-            return;
-        }
-        if (n % 2 == 0) {
+        if (k >= 3 && (n - 3) % 2 == 0) {
+            cout << "Yes" << endl;
+            cout << (n - 3) / 2 + 1 << endl;
+            cout << 3 << " ";
+            for (int i = 0; i < (n - 3) / 2; i++) {
+                cout << 2 << " ";
+            }
+            cout << endl;
+        } else if (k >= 2 && n % 2 == 0) {
             cout << "Yes" << endl;
             cout << n / 2 << endl;
             for (int i = 0; i < n / 2; i++) {
                 cout << 2 << " ";
             }
             cout << endl;
-        } else if ((n - 3) % 2 == 0 && k >= 3) {
-            cout << "Yes" << endl;
-            cout << (n - 3) / 2 + 1 << endl;
-            for (int i = 0; i < (n - 3) / 2; i++) {
-                cout << 2 << " ";
-            }
-            cout << 3 << endl;
         } else {
             cout << "No" << endl;
         }
@@ -38,9 +35,9 @@ void solve() {
 }
  
 int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-    cout.tie(nullptr);
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    cout.tie(NULL);
  
     int t = 1;
     cin >> t;
