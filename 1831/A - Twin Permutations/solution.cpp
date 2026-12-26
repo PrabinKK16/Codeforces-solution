@@ -1,31 +1,29 @@
-#include<bits/stdc++.h>
+#include <bits/stdc++.h>
 using namespace std;
  
 void solve() {
     int n;
     cin >> n;
  
-    vector<int> v;
-    v.resize(n);
- 
-    int maxi = INT_MIN;
+    vector<int> arr(n);
  
     for (int i = 0; i < n; i++) {
-        cin >> v[i];
-        maxi = max(maxi, v[i]);
+        cin >> arr[i];
     }
  
+    int maxi = *max_element(arr.begin(), arr.end());
+ 
     for (int i = 0; i < n; i++) {
-        cout << maxi - v[i] + 1 << " ";
+        cout << maxi - arr[i] + 1 << " ";
     }
  
     cout << endl;
 }
  
 int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-    cout.tie(nullptr);
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    cout.tie(NULL);
  
     int t = 1;
     cin >> t;
