@@ -1,4 +1,4 @@
-#include<bits/stdc++.h>
+#include <bits/stdc++.h>
 using namespace std;
  
 void solve() {
@@ -11,7 +11,7 @@ void solve() {
     int left = 0;
     int right = n - 1;
  
-    while (left < right) {
+    while (left <= right) {
         if (s[left] != s[right]) {
             left++;
             right--;
@@ -24,9 +24,9 @@ void solve() {
 }
  
 int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-    cout.tie(nullptr);
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    cout.tie(NULL);
  
     int t = 1;
     cin >> t;
