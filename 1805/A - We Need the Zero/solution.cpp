@@ -1,24 +1,22 @@
-#include<bits/stdc++.h>
+#include <bits/stdc++.h>
 using namespace std;
  
 void solve() {
     int n;
     cin >> n;
  
-    vector<int> v;
-    v.resize(n);
+    vector<int> arr(n);
     int val = 0;
  
     for (int i = 0; i < n; i++) {
-        cin >> v[i];
-        val ^= v[i];
+        cin >> arr[i];
+        val = val ^ arr[i];
     }
  
-    if (n & 1) {
-        cout << val << endl;
-        return;
+    if (val == 0) {
+        cout << 0 << endl;
     } else {
-        if (val == 0) {
+        if (n & 1) {
             cout << val << endl;
         } else {
             cout << -1 << endl;
@@ -27,13 +25,13 @@ void solve() {
 }
  
 int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-    cout.tie(nullptr);
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    cout.tie(NULL);
  
     int t = 1;
     cin >> t;
-    
+ 
     while (t--) {
         solve();
     }
