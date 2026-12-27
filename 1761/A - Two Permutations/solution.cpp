@@ -1,26 +1,26 @@
-#include<bits/stdc++.h>
+#include <bits/stdc++.h>
 using namespace std;
  
 void solve() {
     int n, a, b;
     cin >> n >> a >> b;
  
-    if ((n == a && n == b) || n - (a + b) >= 2) {
-        cout << "Yes" << endl;
+    if ((n == a && a == b) || n - (a + b) >= 2) {
+        cout << "YES" << endl;
     } else {
-        cout << "No" << endl;
+        cout << "NO" << endl;
     }
 }
  
 int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-    cout.tie(nullptr);
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    cout.tie(NULL);
  
     int t = 1;
     cin >> t;
  
-    while(t--) {
+    while (t--) {
         solve();
     }
  
