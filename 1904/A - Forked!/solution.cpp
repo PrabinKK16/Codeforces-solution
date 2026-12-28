@@ -1,4 +1,4 @@
-#include<bits/stdc++.h>
+#include <bits/stdc++.h>
 using namespace std;
  
 void solve() {
@@ -12,35 +12,42 @@ void solve() {
     cin >> xq >> yq;
  
     set<pair<int, int>> st;
-    int result = 0;
  
     int drow[8] = {a, a, -a, -a, b, b, -b, -b};
     int dcol[8] = {b, -b, b, -b, a, -a, a, -a};
  
     for (int i = 0; i < 8; i++) {
-        st.insert(make_pair(xk + drow[i], yk + dcol[i]));
+        int nrow = xk + drow[i];
+        int ncol = yk + dcol[i];
+        st.insert(make_pair(nrow, ncol));
     }
  
+    int cnt = 0;
+ 
     for (int i = 0; i < 8; i++) {
-        if (st.find(make_pair(xq + drow[i], yq + dcol[i])) != st.end()) {
-            result++;
+        int nrow = xq + drow[i];
+        int ncol = yq + dcol[i];
+        if (st.find(make_pair(nrow, ncol)) != st.end()) {
+            cnt++;
         }
     }
  
-    if (a == b) result /= 2;
- 
-    cout << result << endl;
+    if (a == b) {
+        cout << cnt / 2 << endl;
+    } else {
+        cout << cnt << endl;
+    }
 }
  
 int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-    cout.tie(nullptr);
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    cout.tie(NULL);
  
     int t = 1;
     cin >> t;
  
-    while(t--) {
+    while (t--) {
         solve();
     }
  
