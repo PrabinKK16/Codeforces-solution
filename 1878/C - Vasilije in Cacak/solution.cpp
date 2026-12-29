@@ -1,8 +1,8 @@
-#include<bits/stdc++.h>
+#include <bits/stdc++.h>
 using namespace std;
  
 void solve() {
-    long long n, k, x;
+    unsigned long long n, k, x;
     cin >> n >> k >> x;
  
     unsigned long long mini = (k * (k + 1)) / 2;
@@ -16,14 +16,14 @@ void solve() {
 }
  
 int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-    cout.tie(nullptr);
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    cout.tie(NULL);
  
     int t = 1;
     cin >> t;
  
-    while(t--) {
+    while (t--) {
         solve();
     }
  
