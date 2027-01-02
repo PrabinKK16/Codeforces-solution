@@ -1,49 +1,43 @@
-#include<bits/stdc++.h>
+#include <bits/stdc++.h>
 using namespace std;
  
 void solve() {
-    long long n, k;
+    int n, k;
     cin >> n >> k;
  
-    vector<long long> v;
-    v.resize(n);
+    vector<int> arr(n);
  
     for (int i = 0; i < n; i++) {
-        cin >> v[i];
+        cin >> arr[i];
     }
  
-    sort (v.begin(), v.end());
+    if (n == 1) {
+        cout << 0 << endl;
+        return;
+    }
  
-    long long maxi = 1;
-    long long cnt = 1;
-    long long last = v[0];
-    long long result = 0;
+    sort (arr.begin(), arr.end());
+    int cnt = 1;
+    int len = 1;
  
     for (int i = 1; i < n; i++) {
-        if (v[i] - last <= k) {
-            cnt++;
-        } else {
-            maxi = max(maxi, cnt);
-            cnt = 1;
-        }
-        last = v[i];
+        if (arr[i] - arr[i - 1] <= k) cnt++;
+        else cnt = 1;
+        len = max(len, cnt);
     }
  
-    maxi = max(maxi, cnt);
-    result = n - maxi;
- 
-    cout << result << endl;
+    cout << n - len << endl;
 }
  
 int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-    cout.tie(nullptr);
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    cout.tie(NULL);
  
     int t = 1;
     cin >> t;
  
-    while(t--) {
+    while (t--) {
         solve();
     }
  
