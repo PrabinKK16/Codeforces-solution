@@ -1,4 +1,4 @@
-#include<bits/stdc++.h>
+#include <bits/stdc++.h>
 using namespace std;
  
 void solve() {
@@ -9,31 +9,26 @@ void solve() {
     cin >> s;
  
     int cnt = 1;
-    int res = 1;
+    int len = 1;
  
     for (int i = 1; i < n; i++) {
-        if (s[i] == s[i - 1]) {
-            cnt++;
-        } else {
-            cnt = 1;
-        }
-        res = max(res, cnt);
+        if (s[i] == s[i - 1]) cnt++;
+        else cnt = 1;
+        len = max(len, cnt);
     }
  
-    res++;
- 
-    cout << res << endl;
+    cout << len + 1 << endl;
 }
  
 int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-    cout.tie(nullptr);
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    cout.tie(NULL);
  
     int t = 1;
     cin >> t;
  
-    while(t--) {
+    while (t--) {
         solve();
     }
  
